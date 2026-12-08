@@ -1,0 +1,73 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>insults.js tests</title>
+<pre id="out">running…</pre>
+<script type="module">
+  import { createGenerator, ONE_LINERS, ADJECTIVES, NOUNS, PLACES } from '../insults.js';
+
+  const results = [];
+  const test = (name, fn) => {
+    try { fn(); results.push(`PASS ${name}`); }
+    catch (e) { results.push(`FAIL ${name}: ${e.message}`); }
+  };
+  const assert = (cond, msg) => { if (!cond) throw new Error(msg); };
+
+  // Deterministic rng so failures are reproducible.
+  const seeded = (seed) => () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+
+  test('word lists are non-empty', () => {
+    for (const [n, l] of Object.entries({ ONE_LINERS, ADJECTIVES, NOUNS, PLACES })) {
+      assert(Array.isArray(l) && l.length >= 20, `${n} has ${l?.length} entries`);
+    }
+  });
+
+  test('200 calls return non-empty strings', () => {
+    const next = createGenerator(seeded(42));
+    for (let i = 0; i < 200; i++) {
+      const s = next();
+      assert(typeof s === 'string' && s.trim().length > 0, `call ${i} returned ${JSON.stringify(s)}`);
+    }
+  });
+
+  test('never repeats back-to-back', () => {
+    const next = createGenerator(seeded(7));
+    let prev = next();
+    for (let i = 0; i < 500; i++) {
+      const s = next();
+      assert(s !== prev, `repeat at ${i}: ${s}`);
+      prev = s;
+    }
+  });
+
+  test('no back-to-back repeat even with a stuck rng', () => {
+    const next = createGenerator(() => 0);
+    const a = next(), b = next();
+    assert(a !== b, `stuck rng repeated: ${a}`);
+  });
+
+  test('lots of variety (>= 150 distinct in 200)', () => {
+    const next = createGenerator(seeded(99));
+    const seen = new Set(Array.from({ length: 200 }, next));
+    assert(seen.size >= 150, `only ${seen.size} distinct`);
+  });
+
+  test('stays PG-13 (no banned words)', () => {
+    const banned = /\b(fat|ugly|gay|retard\w*|bitch\w*|fuck\w*|shit\w*|whore|slut)\b/i;
+    const all = [...ONE_LINERS, ...ADJECTIVES, ...NOUNS, ...PLACES];
+    for (const w of all) assert(!banned.test(w), `banned word in: ${w}`);
+  });
+
+  test('ends with punctuation and starts uppercase', () => {
+    const next = createGenerator(seeded(3));
+    for (let i = 0; i < 100; i++) {
+      const s = next();
+      assert(/^[A-Z“"]/.test(s), `bad start: ${s}`);
+      assert(/[.!?]$/.test(s), `bad end: ${s}`);
+    }
+  });
+
+  const failed = results.filter(r => r.startsWith('FAIL')).length;
+  document.getElementById('out').textContent =
+    results.join('\n') + `\n\n${failed ? failed + ' FAILED' : 'ALL PASSED'}`;
+  document.title = failed ? 'FAILED' : 'PASSED';
+</script>
