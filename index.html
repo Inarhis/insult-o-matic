@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>INSULT-O-MATIC</title>
+  <meta name="description" content="Free abuse. No refunds. A 2000s grunge insult generator.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Courier+Prime&family=Permanent+Marker&family=Rubik+Dirt&family=Special+Elite&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- the wall: old posters and scribbles behind the flyer -->
+  <div class="wall" aria-hidden="true">
+    <div class="scrap scrap--1"></div>
+    <div class="scrap scrap--2"></div>
+    <div class="scrap scrap--3"></div>
+    <div class="scrap scrap--4"></div>
+    <span class="scribble scribble--1">SKATE OR DIE</span>
+    <span class="scribble scribble--2">no fun allowed</span>
+    <span class="scribble scribble--3">☠ 2003 4EVER</span>
+  </div>
+
+  <main class="flyer-wrap">
+    <span class="tape tape--tl" aria-hidden="true"></span>
+    <span class="tape tape--tr" aria-hidden="true"></span>
+    <span class="tape tape--bl" aria-hidden="true"></span>
+    <span class="staple" aria-hidden="true"></span>
+
+    <article class="flyer torn" id="flyer">
+      <p class="banner">LIVE · LOUD · UNCALLED FOR</p>
+      <h1 class="title">INSULT-O-MATIC</h1>
+      <p class="tagline">free abuse · no refunds · est. 2003</p>
+
+      <div class="insult-area">
+        <section class="insult-box torn" aria-label="Your insult">
+          <p class="insult" id="insult" aria-live="polite">“Press the button. If you dare.”</p>
+        </section>
+        <span class="stamp" id="stamp" aria-hidden="true">CERTIFIED BURN</span>
+      </div>
+
+      <div class="actions">
+        <button class="btn btn--main" id="insult-btn" type="button">INSULT ME</button>
+        <button class="btn btn--copy" id="copy-btn" type="button">COPY</button>
+      </div>
+
+      <p class="fineprint">* side effects may include: crying in the parking lot</p>
+
+      <div class="tabs" id="tabs" aria-label="Tear-off tabs. Each one is a free insult."></div>
+    </article>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
